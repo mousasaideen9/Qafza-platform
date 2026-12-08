@@ -124,6 +124,55 @@
       color: #fff;
     }
 
+    .tab-group {
+      position: relative;
+      flex: 1 1 auto;
+      display: flex;
+    }
+
+    .tab-group .tab-btn {
+      width: 100%;
+    }
+
+    .dropdown-menu {
+      display: none;
+      position: absolute;
+      top: calc(100% + 8px);
+      right: 0;
+      min-width: 215px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: 0 14px 30px rgba(9, 71, 55, 0.16);
+      padding: 6px;
+      z-index: 500;
+    }
+
+    .tab-group.open .dropdown-menu {
+      display: block;
+    }
+
+    .dropdown-item {
+      width: 100%;
+      text-align: right;
+      background: transparent;
+      border: none;
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .dropdown-item:hover,
+    .dropdown-item.active {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+    }
+
     .tab-panel { display: none; }
     .tab-panel.active { display: block; }
 
@@ -411,18 +460,30 @@
     </section>
 
     <nav class="tabs" aria-label="أقسام المنصة">
-      <button class="tab-btn active" data-tab="home">الرئيسية</button>
-      <button class="tab-btn" data-tab="library">المكتبة</button>
-      <button class="tab-btn" data-tab="add">إضافة ملخص</button>
-      <button class="tab-btn" data-tab="volunteer">لوحة التطوع</button>
-      <button class="tab-btn" data-tab="share">مشاركة و QR</button>
+      <button type="button" class="tab-btn active" data-tab="home">الرئيسية</button>
+      <div class="tab-group" id="libraryTabGroup">
+        <button type="button" class="tab-btn" data-tab="library" id="libraryTabBtn">المكتبة ▾</button>
+        <div class="dropdown-menu" id="libraryDropdown" role="menu">
+          <button type="button" class="dropdown-item active" data-subject="الكل">كل المواد</button>
+          <button type="button" class="dropdown-item" data-subject="الرياضيات">الرياضيات</button>
+          <button type="button" class="dropdown-item" data-subject="الفيزياء">الفيزياء</button>
+          <button type="button" class="dropdown-item" data-subject="الكيمياء">الكيمياء</button>
+          <button type="button" class="dropdown-item" data-subject="الأحياء">الأحياء</button>
+          <button type="button" class="dropdown-item" data-subject="علوم الأرض">علوم الأرض</button>
+          <button type="button" class="dropdown-item" data-subject="اللغة العربية">اللغة العربية</button>
+          <button type="button" class="dropdown-item" data-subject="اللغة الإنجليزية">اللغة الإنجليزية</button>
+        </div>
+      </div>
+      <button type="button" class="tab-btn" data-tab="add">إضافة ملخص</button>
+      <button type="button" class="tab-btn" data-tab="volunteer">لوحة التطوع</button>
+      <button type="button" class="tab-btn" data-tab="share">مشاركة و QR</button>
     </nav>
 
     <!-- الرئيسية -->
     <section id="home" class="tab-panel active">
       <div class="stats">
         <div class="stat-box">
-          <div class="stat-num" id="statSummariesCount">4</div>
+          <div class="stat-num" id="statSummariesCount">7</div>
           <div class="stat-label">ملخصات دراسية جاهزة</div>
         </div>
         <div class="stat-box">
@@ -447,6 +508,7 @@
     <!-- المكتبة -->
     <section id="library" class="tab-panel">
       <div class="card" style="margin-bottom: 16px;">
+        <span class="subject-tag" id="activeSubjectBadge">المادة: كل المواد</span>
         <h3>المكتبة الدراسية الكاملة</h3>
         <p>الملخصات الدراسية المعتمدة لطلبة الصف العاشر (أ) بإشراف المعلم عاكف طبيشات.</p>
       </div>
@@ -468,8 +530,9 @@
             <option value="الفيزياء">الفيزياء</option>
             <option value="الكيمياء">الكيمياء</option>
             <option value="الأحياء">الأحياء</option>
+            <option value="علوم الأرض">علوم الأرض</option>
             <option value="اللغة العربية">اللغة العربية</option>
-            <option value="التربية الوطنية">التربية الوطنية</option>
+            <option value="اللغة الإنجليزية">اللغة الإنجليزية</option>
           </select>
 
           <label for="sumAuthor">إعداد الطالب</label>
@@ -518,7 +581,7 @@
         <p>انسخ رابط المنصة المباشر أو اعرض رمز QR لمشاركته بسهولة مع زملائك.</p>
 
         <label for="shareUrlInput">رابط المنصة</label>
-        <input type="text" id="shareUrlInput" value="https://slsoooleh-88.github.io/Qafza-platform/" />
+        <input type="text" id="shareUrlInput" value="https://sasaideen9.github.io/" />
 
         <div class="btn-row">
           <button type="button" class="btn btn-primary" id="generateQrBtn">تحديث رمز QR</button>
@@ -556,7 +619,7 @@
       {
         id: 'quadratics',
         subject: 'الرياضيات',
-        title: 'الاقترانات التربيعية ورسم منحناها',
+        title: 'الاقترانات التربيعية وخصائص منحناها',
         author: 'موسى السعيدين — من العاشر (أ)',
         supervisor: 'المعلم عاكف طبيشات',
         summary: 'الصورة القياسية للاقتران التربيعي هي $f(x) = ax^2 + bx + c$ حيث $a \\neq 0$. إحداثي رأس المنحنى هو $x = -\\frac{b}{2a}$، ومحور التماثل هو المستقيم $x = -\\frac{b}{2a}$. إذا كان $a > 0$ يفتح المنحنى للأعلى وله قيمة صغرى، وإذا كان $a < 0$ يفتح للأسفل وله قيمة عظمى.'
@@ -578,12 +641,36 @@
         summary: 'تميل الذرات إلى الوصول لحالة الاستقرار بتكوين روابط أيونية عبر انتقال الإلكترونات بين الفلزات واللافلزات، أو روابط تساهمية عبر مشاركة أزواج من الإلكترونات، مع مراعاة قاعدة الثمانية والتوزيع الإلكتروني في الأغلفة.'
       },
       {
+        id: 'biology-cell',
+        subject: 'الأحياء',
+        title: 'تركيب الخلية والعمليات الحيوية',
+        author: 'موسى السعيدين — من العاشر (أ)',
+        supervisor: 'المعلم عاكف طبيشات',
+        summary: 'الخلية هي وحدة البناء والوظيفة في الكائنات الحية، وتُميَّز الخلايا بدائية النوى عن حقيقية النوى، وتؤدي العضيات أدواراً حيوية متكاملة مثل إنتاج الطاقة في الميتوكندريا وتنظيم تبادل المواد عبر الغشاء البلازمي.'
+      },
+      {
+        id: 'earth-science',
+        subject: 'علوم الأرض',
+        title: 'طبقات الأرض والصخور والعمليات الجيولوجية',
+        author: 'موسى السعيدين — من العاشر (أ)',
+        supervisor: 'المعلم عاكف طبيشات',
+        summary: 'تتكوّن الأرض من القشرة والستار واللب، وتنقسم الصخور إلى نارية ورسوبية ومتحولة حسب نشأتها، وتؤثر العمليات الداخلية والخارجية مثل حركة الصفائح والتجوية والحرية في تشكيل معالم سطح الأرض.'
+      },
+      {
         id: 'arabic-grammar',
         subject: 'اللغة العربية',
-        title: 'المبتدأ والخبر والأساليب النحوية المقررة',
+        title: 'الجملة الاسمية (المبتدأ والخبر) والقواعد النحوية',
         author: 'موسى السعيدين — من العاشر (أ)',
         supervisor: 'المعلم عاكف طبيشات',
         summary: 'الجملة الاسمية تتكون من ركنين أساسيين هما المبتدأ والخبر وكلاهما مرفوع، ويأتي الخبر مفرداً أو جملة (اسمية أو فعلية) أو شبه جملة (جار ومجرور أو ظرف)، مع الانتباه للعلامات الإعرابية الأصلية والفرعية.'
+      },
+      {
+        id: 'english-tenses',
+        subject: 'اللغة الإنجليزية',
+        title: 'Core Tenses & Sentence Structure',
+        author: 'موسى السعيدين — من العاشر (أ)',
+        supervisor: 'المعلم عاكف طبيشات',
+        summary: 'Present Simple expresses habits and general facts, Present Continuous describes actions happening now, and Past Simple refers to completed actions in the past, with attention to subject-verb agreement and clear sentence structure.'
       }
     ];
 
@@ -595,6 +682,7 @@
 
     let summaries = [...initialSummaries];
     let volunteerTasks = [...initialVolunteerTasks];
+    let selectedSubject = 'الكل';
     let currentOpenedId = null;
 
     function showToast(msg) {
@@ -633,9 +721,29 @@
       const homeGrid = document.getElementById('homeCardsGrid');
       const libGrid = document.getElementById('libraryCardsGrid');
       const countEl = document.getElementById('statSummariesCount');
+      const badgeEl = document.getElementById('activeSubjectBadge');
+
+      const filtered = selectedSubject === 'الكل'
+        ? summaries
+        : summaries.filter(s => s.subject === selectedSubject);
+
+      if (badgeEl) {
+        badgeEl.textContent = 'المادة: ' + selectedSubject;
+      }
 
       homeGrid.innerHTML = summaries.slice(0, 2).map(renderCard).join('');
-      libGrid.innerHTML = summaries.map(renderCard).join('');
+
+      if (filtered.length === 0) {
+        libGrid.innerHTML = `
+          <div class="card">
+            <h3>لا توجد ملخصات في مادة «${selectedSubject}» حالياً</h3>
+            <p>يمكنك إضافة أول ملخص لهذه المادة من تبويب «إضافة ملخص».</p>
+          </div>
+        `;
+      } else {
+        libGrid.innerHTML = filtered.map(renderCard).join('');
+      }
+
       countEl.textContent = String(summaries.length);
       typesetMath(document.body);
     }
@@ -781,7 +889,10 @@
 
         ctx.fillStyle = '#5a6b64';
         ctx.font = '600 24px Cairo, sans-serif';
-        ctx.fillText('الرابط المباشر: https://slsoooleh-88.github.io/Qafza-platform/', width - 70, height - 70);
+        const liveUrl = (window.location.href && window.location.href.startsWith('http'))
+          ? window.location.href
+          : 'https://sasaideen9.github.io/';
+        ctx.fillText('الرابط المباشر: ' + liveUrl, width - 70, height - 70);
 
         const imgData = renderCanvas.toDataURL('image/jpeg', 0.95);
         const pdf = new jsPDF({
@@ -799,10 +910,11 @@
       }
     }
 
-    document.querySelectorAll('.tab-btn').forEach(btn => {
+    document.querySelectorAll('.tab-btn[data-tab]:not(#libraryTabBtn)').forEach(btn => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
         document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+        if (libraryTabGroup) libraryTabGroup.classList.remove('open');
         btn.classList.add('active');
         const tabId = btn.getAttribute('data-tab');
         document.getElementById(tabId).classList.add('active');
@@ -811,6 +923,41 @@
         }
         typesetMath(document.getElementById(tabId));
       });
+    });
+
+    const libraryTabGroup = document.getElementById('libraryTabGroup');
+    const libraryTabBtn = document.getElementById('libraryTabBtn');
+
+    libraryTabBtn.addEventListener('click', e => {
+      e.stopPropagation();
+      const isLibraryActive = libraryTabBtn.classList.contains('active');
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      libraryTabBtn.classList.add('active');
+      document.getElementById('library').classList.add('active');
+
+      if (isLibraryActive) {
+        libraryTabGroup.classList.toggle('open');
+      } else {
+        libraryTabGroup.classList.add('open');
+      }
+      typesetMath(document.getElementById('library'));
+    });
+
+    document.querySelectorAll('#libraryDropdown .dropdown-item').forEach(itemBtn => {
+      itemBtn.addEventListener('click', e => {
+        e.stopPropagation();
+        selectedSubject = itemBtn.getAttribute('data-subject');
+        document.querySelectorAll('#libraryDropdown .dropdown-item').forEach(b => b.classList.remove('active'));
+        itemBtn.classList.add('active');
+        libraryTabBtn.textContent = selectedSubject === 'الكل' ? 'المكتبة ▾' : `المكتبة (${selectedSubject}) ▾`;
+        renderAllSummaries();
+        libraryTabGroup.classList.remove('open');
+      });
+    });
+
+    document.addEventListener('click', () => {
+      libraryTabGroup.classList.remove('open');
     });
 
     document.getElementById('addSummaryForm').addEventListener('submit', e => {
@@ -857,7 +1004,7 @@
 
     function updateQr() {
       const input = document.getElementById('shareUrlInput');
-      const defaultUrl = 'https://slsoooleh-88.github.io/Qafza-platform/';
+      const defaultUrl = 'https://sasaideen9.github.io/';
       if (!input.value.trim()) {
         input.value = (window.location.href && window.location.href.startsWith('http'))
           ? window.location.href
